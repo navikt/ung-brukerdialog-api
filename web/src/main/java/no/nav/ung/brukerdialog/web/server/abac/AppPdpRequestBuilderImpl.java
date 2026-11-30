@@ -27,9 +27,7 @@ public class AppPdpRequestBuilderImpl implements PdpRequestBuilder {
     private static final Logger LOG = LoggerFactory.getLogger(AppPdpRequestBuilderImpl.class);
     private static final Cluster CLUSTER = Environment.current().getCluster();
     private static final List<String> INTERNAL_CLUSTER_NAMESPACE = List.of(
-        CLUSTER.clusterName() + ":k9saksbehandling",
-        CLUSTER.DEV_GCP.clusterName() + ":dusseldorf",
-        CLUSTER.PROD_GCP.clusterName() + ":dusseldorf"
+        CLUSTER.clusterName() + ":k9saksbehandling"
     );
 
     private BrukerdialogOppgaveRepository oppgaveRepository;
@@ -92,7 +90,7 @@ public class AppPdpRequestBuilderImpl implements PdpRequestBuilder {
 
     @Override
     public boolean internAzureConsumer(String azpName) {
-        var match = INTERNAL_CLUSTER_NAMESPACE.stream().anyMatch(azpName::startsWith);
+        var match = azpName != null && INTERNAL_CLUSTER_NAMESPACE.stream().anyMatch(it -> azpName.startsWith(it + ":"));
         if (!match) {
             LOG.warn("App fra ikke-godkjent namespace har etterspurt tilgang: " + azpName);
         }
