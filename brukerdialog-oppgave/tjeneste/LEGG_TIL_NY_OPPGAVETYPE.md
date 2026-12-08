@@ -180,8 +180,8 @@ public class MinNyeOppgaveDataMapperFraEntitetTilDto implements OppgaveDataMappe
 
 Bestemmer hvilken tekst og lenke som publiseres som Min Side-varsel når oppgaven opprettes.
 
-> Ekstern varsling (SMS) for Min Side-varselet sendes bare mellom kl. 08:00 og 20:00 norsk tid. Publiseres
-> varselet utenfor dette tidsrommet, utsettes SMS-en til kl. 08:00 (se `EksternVarslingTidsvindu`).
+> Ekstern varsling (SMS) for Min Side-varselet sendes bare mellom kl. 07:00 og 23:00 norsk tid. Publiseres
+> varselet utenfor dette tidsrommet, utsettes SMS-en til kl. 07:00 (se `EksternVarslingTidsvindu`).
 > Varselet vises likevel på Min side med en gang.
 
 > Dersom oppgavetypen **ikke** skal utløse et Min Side-varsel kan dette steget hoppes over,

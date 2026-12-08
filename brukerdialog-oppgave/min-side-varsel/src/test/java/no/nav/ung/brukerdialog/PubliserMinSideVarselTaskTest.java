@@ -17,13 +17,13 @@ class PubliserMinSideVarselTaskTest {
     private static final String OPPGAVE_REFERANSE = UUID.randomUUID().toString();
 
     @Test
-    void utsetter_ekstern_varsling_til_kl_08_når_varselet_sendes_før_kl_08() throws Exception {
+    void utsetter_ekstern_varsling_til_kl_07_når_varselet_sendes_før_kl_07() throws Exception {
         JsonNode varsel = byggVarsel(LocalDateTime.of(2026, 12, 8, 6, 30));
 
         JsonNode utsettSendingTil = varsel.path("eksternVarsling").path("utsettSendingTil");
         assertThat(utsettSendingTil.isTextual()).isTrue();
         assertThat(ZonedDateTime.parse(utsettSendingTil.asText()).toInstant())
-            .isEqualTo(Instant.parse("2026-12-08T07:00:00Z"));
+            .isEqualTo(Instant.parse("2026-12-08T06:00:00Z"));
     }
 
     @Test

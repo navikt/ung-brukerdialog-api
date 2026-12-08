@@ -8,15 +8,16 @@ import java.time.ZonedDateTime;
 import java.util.Optional;
 
 /**
- * Ekstern varsling (SMS/e-post) skal bare sendes mellom kl. 08:00 og 20:00 norsk tid. Varselet på Min side
- * publiseres uansett med en gang - det er kun den eksterne varslingen som utsettes, via tms sin
- * {@code utsettSendingTil}. Inaktiveres varselet før tidspunktet, sendes ingen ekstern varsling.
+ * Ekstern varsling (SMS/e-post) skal bare sendes mellom kl. 07:00 og 23:00 norsk tid, jf. Navs policy for
+ * Nav-initierte brevutsendelser og varsler. Varselet på Min side publiseres uansett med en gang - det er kun den
+ * eksterne varslingen som utsettes, via tms sin {@code utsettSendingTil}. Inaktiveres varselet før tidspunktet,
+ * sendes ingen ekstern varsling.
  */
 final class EksternVarslingTidsvindu {
 
     static final ZoneId SONE = ZoneId.of("Europe/Oslo");
-    static final LocalTime FRA = LocalTime.of(8, 0);
-    static final LocalTime TIL = LocalTime.of(20, 0);
+    static final LocalTime FRA = LocalTime.of(7, 0);
+    static final LocalTime TIL = LocalTime.of(23, 0);
 
     private EksternVarslingTidsvindu() {
     }
