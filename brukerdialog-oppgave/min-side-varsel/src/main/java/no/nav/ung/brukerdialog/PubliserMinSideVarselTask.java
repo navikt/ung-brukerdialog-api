@@ -18,6 +18,7 @@ import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.ZonedDateTime;
 import java.util.*;
 
 @ApplicationScoped
@@ -75,21 +76,41 @@ public class PubliserMinSideVarselTask implements ProsessTaskHandler {
         String oppgaveReferanse = prosessTaskData.getPropertyValue(OPPGAVE_REFERANSE);
         String aktørId = prosessTaskData.getAktørId();
         String personIdent = pdl.hentPersonIdentForAktørId(aktørId).orElseThrow(() -> new IllegalStateException("Finner ikke personident for aktørId"));
-        String kafkaValueJson = OpprettVarselBuilder.newInstance()
+        String kafkaValueJson = byggOpprettVarselJson(
+            oppgaveReferanse,
+            personIdent,
+            prosessTaskData.getPropertyValue(VARSEL_TEKST),
+            prosessTaskData.getPropertyValue(VARSEL_LENKE),
+            clusterNavn, appNamespace, appNavn,
+            ZonedDateTime.now()
+        );
+        RecordMetadata recordMetadata = producer.sendJsonMedNøkkel(oppgaveReferanse, kafkaValueJson);
+        log.info("Sendte melding til  {} partition {} offset {}", recordMetadata.topic(), recordMetadata.partition(), recordMetadata.offset());
+    }
+
+    /**
+     * {@code nå} er tidspunktet varselet sendes, ikke når oppgaven ble opprettet - slik får også tasker som
+     * kjøres på nytt riktig utsettelse av ekstern varsling.
+     */
+    static String byggOpprettVarselJson(String oppgaveReferanse, String personIdent, String varselTekst, String varselLenke,
+                                        String clusterNavn, String appNamespace, String appNavn, ZonedDateTime nå) {
+        OpprettVarselBuilder.EksternVarslingBuilder eksternVarsling = OpprettVarselBuilder.eksternVarsling()
+            .withPreferertKanal(EksternKanal.SMS);
+        EksternVarslingTidsvindu.utsettSendingTil(nå).ifPresent(tidspunkt -> {
+            log.info("Utsetter ekstern varsling for oppgaveReferanse={} til {}", oppgaveReferanse, tidspunkt);
+            eksternVarsling.withUtsettSendingTil(tidspunkt);
+        });
+
+        return OpprettVarselBuilder.newInstance()
             .withType(Varseltype.Oppgave)
             .withVarselId(oppgaveReferanse)
             .withSensitivitet(Sensitivitet.High)
             .withIdent(personIdent)
-            .withTekst("nb", prosessTaskData.getPropertyValue(VARSEL_TEKST))
-            .withLink(prosessTaskData.getPropertyValue(VARSEL_LENKE))
-            .withEksternVarsling(
-                OpprettVarselBuilder.eksternVarsling()
-                    .withPreferertKanal(EksternKanal.SMS)
-            )
+            .withTekst("nb", varselTekst)
+            .withLink(varselLenke)
+            .withEksternVarsling(eksternVarsling)
             .withProdusent(clusterNavn, appNamespace, appNavn)
             .build();
-        RecordMetadata recordMetadata = producer.sendJsonMedNøkkel(oppgaveReferanse, kafkaValueJson);
-        log.info("Sendte melding til  {} partition {} offset {}", recordMetadata.topic(), recordMetadata.partition(), recordMetadata.offset());
     }
 
     @Override
