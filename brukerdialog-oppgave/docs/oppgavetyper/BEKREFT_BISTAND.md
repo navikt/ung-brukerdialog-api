@@ -1,7 +1,7 @@
 # BEKREFT_BISTAND
 
 Bruker kan uttale seg om at bistandsvilkåret ikke er oppfylt – at Nav ikke har et vedtak etter
-navloven § 14 a om behov for bistand til å komme i arbeid.
+navloven § 14 a om behov for bistand til å komme i jobb eller utdanning.
 
 ## Ytelse
 

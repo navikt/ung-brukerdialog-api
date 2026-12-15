@@ -253,7 +253,7 @@ class OppgaveInnholdUtlederRenderingTest {
                     LocalDate.of(2025, 3, 1), BistandsvilkårIkkeOppfyltÅrsak.KOMMET_I_UTDANNING, "Du har fullført oppfølgingen.",
                     BistandsavklaringKildeType.BRUKER, null)), AKTIVITETSPENGER_BASE_URL, new OppgaveTekstfragmentRenderer()),
                 oppgave(OppgaveType.BEKREFT_BISTAND, OppgaveYtelsetype.AKTIVITETSPENGER, null),
-                "1. mars 2025", "Du har fullført oppfølgingen.", "Deg")),
+                "Du har fullført oppfølgingen.", "Deg")),
 
             // --- bekreft-bosted: bundet/opphør, ikkeOppfyltForklaring, svarfrist ---
             Arguments.of(scenario("bosted - bundet periode, ANNET-årsak, svarfrist",

@@ -218,7 +218,7 @@ class OppgaveInnholdUtlederInnholdTest {
                     AKTIVITETSPENGER_BASE_URL, new OppgaveTekstfragmentRenderer()),
                 "Behov for bistand",
                 List.of(
-                    new OppgaveAvsnitt("Vi har fått opplysninger om at du har begynt på en utdanning og ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger."),
+                    new OppgaveAvsnitt("Vi har fått opplysninger om at du tar utdanning i perioden 1. januar 2025 til 31. januar 2025 og ikke trenger hjelp fra Nav til å komme i utdanning i denne perioden. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
                     new OppgaveAvsnitt("Årsak", "Veilederen din har ikke fattet vedtak om behov for bistand."),
                     new OppgaveAvsnitt("Hvor har vi fått opplysningene fra?", "Deg"),
                     OM_VARSEL_1, OM_VARSEL_2),
@@ -540,7 +540,7 @@ class OppgaveInnholdUtlederInnholdTest {
 
         List<OppgaveTekst> tekster = utleder.tekster(oppgave);
         assertThat(tekster).containsExactly(
-            new OppgaveAvsnitt("Vi har fått opplysninger om at du ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger."),
+            new OppgaveAvsnitt("Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning i perioden 1. januar 2025 til 31. januar 2025. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             // Ingen «Årsak»-avsnitt: fritekst mangler.
             new OppgaveAvsnitt("Hvor har vi fått opplysningene fra?", "Deg"),
             OM_VARSEL_1, OM_VARSEL_2);
@@ -556,7 +556,7 @@ class OppgaveInnholdUtlederInnholdTest {
 
         List<OppgaveTekst> tekster = utleder.tekster(oppgave);
         assertThat(tekster).containsExactly(
-            new OppgaveAvsnitt("Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du fra 1. januar 2025 ikke lenger får aktivitetspenger."),
+            new OppgaveAvsnitt("Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å komme i utdanning. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i utdanning."),
             new OppgaveAvsnitt("Årsak", "Oppfølgingsvedtaket ditt er avsluttet."),
             new OppgaveAvsnitt("Hvor har vi fått opplysningene fra?", "veilederen din"),
             OM_VARSEL_1, OM_VARSEL_2);

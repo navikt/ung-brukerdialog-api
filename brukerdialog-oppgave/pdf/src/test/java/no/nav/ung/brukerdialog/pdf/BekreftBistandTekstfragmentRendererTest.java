@@ -37,21 +37,21 @@ class BekreftBistandTekstfragmentRendererTest {
     static Stream<Arguments> årsakOgTidsromKombinasjoner() {
         return Stream.of(
             Arguments.of("UDEFINERT", true,
-                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du fra 1. januar 2025 ikke lenger får aktivitetspenger."),
+                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             Arguments.of("UDEFINERT", false,
-                "Vi har fått opplysninger om at du ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger."),
+                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning i perioden 1. januar 2025 til 31. januar 2025. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             Arguments.of("KOMMET_I_UTDANNING", true,
-                "Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du fra 1. januar 2025 ikke lenger får aktivitetspenger."),
+                "Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å komme i utdanning. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i utdanning."),
             Arguments.of("KOMMET_I_UTDANNING", false,
-                "Vi har fått opplysninger om at du har begynt på en utdanning og ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger."),
+                "Vi har fått opplysninger om at du tar utdanning i perioden 1. januar 2025 til 31. januar 2025 og ikke trenger hjelp fra Nav til å komme i utdanning i denne perioden. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             Arguments.of("KOMMET_I_ARBEID", true,
-                "Vi har fått opplysninger om at du har begynt å jobbe og ikke lenger trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du fra 1. januar 2025 ikke lenger får aktivitetspenger."),
+                "Vi har fått opplysninger om at du har begynt å jobbe og ikke lenger trenger hjelp fra Nav til å komme i jobb. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb."),
             Arguments.of("KOMMET_I_ARBEID", false,
-                "Vi har fått opplysninger om at du har begynt å jobbe og ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger."),
+                "Vi har fått opplysninger om at du jobber i perioden 1. januar 2025 til 31. januar 2025 og ikke trenger hjelp fra Nav til å komme i jobb i denne perioden. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             Arguments.of("ANNET", true,
-                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du fra 1. januar 2025 ikke lenger får aktivitetspenger."),
+                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning."),
             Arguments.of("ANNET", false,
-                "Vi har fått opplysninger om at du ikke trenger hjelp fra Nav til å få jobb eller utdanning. Det betyr at du i perioden 1. januar 2025 til 31. januar 2025 ikke får aktivitetspenger.")
+                "Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning i perioden 1. januar 2025 til 31. januar 2025. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning.")
         );
     }
 
