@@ -556,7 +556,7 @@ class OppgaveInnholdUtlederInnholdTest {
 
         List<OppgaveTekst> tekster = utleder.tekster(oppgave);
         assertThat(tekster).containsExactly(
-            new OppgaveAvsnitt("Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å komme i utdanning. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i utdanning."),
+            new OppgaveAvsnitt("Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å komme i utdanning fra og med 1. januar 2025. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i utdanning."),
             new OppgaveAvsnitt("Årsak", "Oppfølgingsvedtaket ditt er avsluttet."),
             new OppgaveAvsnitt("Hvor har vi fått opplysningene fra?", "veilederen din"),
             OM_VARSEL_1, OM_VARSEL_2);
