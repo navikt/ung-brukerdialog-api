@@ -1,16 +1,25 @@
 {{#avsnitt~}}
     {{#switch årsak~}}
         {{~#case "KOMMET_I_UTDANNING"~}}
-            Vi har fått opplysninger om at du har begynt på en utdanning og ikke {{#if erOpphør}}lenger {{/if}}trenger hjelp fra Nav til å få jobb eller utdanning.
-            {{> tekstfragmenter/bistand/bistand_bortfall_aktivitetspenger}}
+            {{#if erOpphør~}}
+                Vi har fått opplysninger om at du har begynt på en utdanning og ikke lenger trenger hjelp fra Nav til å komme i utdanning fra og med {{datoLang fom}}. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i utdanning.
+            {{~else~}}
+                Vi har fått opplysninger om at du tar utdanning i perioden {{datoLang fom}} til {{datoLang tom}} og ikke trenger hjelp fra Nav til å komme i utdanning i denne perioden. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning.
+            {{~/if~}}
         {{~/case~}}
         {{~#case "KOMMET_I_ARBEID"~}}
-            Vi har fått opplysninger om at du har begynt å jobbe og ikke {{#if erOpphør}}lenger {{/if}}trenger hjelp fra Nav til å få jobb eller utdanning.
-            {{> tekstfragmenter/bistand/bistand_bortfall_aktivitetspenger}}
+            {{#if erOpphør~}}
+                Vi har fått opplysninger om at du har begynt å jobbe og ikke lenger trenger hjelp fra Nav til å komme i jobb fra og med {{datoLang fom}}. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb.
+            {{~else~}}
+                Vi har fått opplysninger om at du jobber i perioden {{datoLang fom}} til {{datoLang tom}} og ikke trenger hjelp fra Nav til å komme i jobb i denne perioden. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning.
+            {{~/if~}}
         {{~/case~}}
         {{~#default~}}
-            Vi har fått opplysninger om at du ikke {{#if erOpphør}}lenger {{/if}}trenger hjelp fra Nav til å få jobb eller utdanning.
-            {{> tekstfragmenter/bistand/bistand_bortfall_aktivitetspenger}}
+            {{#if erOpphør~}}
+                Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning fra og med {{datoLang fom}}. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning.
+            {{~else~}}
+                Vi har fått opplysninger om at du ikke lenger trenger hjelp fra Nav til å komme i jobb eller utdanning i perioden {{datoLang fom}} til {{datoLang tom}}. For å få aktivitetspenger må du ha behov for hjelp fra Nav for å komme i jobb eller utdanning.
+            {{~/if~}}
         {{~/default~}}
     {{~/switch}}
 {{~/avsnitt}}
