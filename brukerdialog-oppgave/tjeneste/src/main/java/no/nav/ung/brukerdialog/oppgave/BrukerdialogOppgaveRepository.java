@@ -29,6 +29,17 @@ public class BrukerdialogOppgaveRepository {
         this.entityManager = entityManager;
     }
 
+    public long tellOppgaver(OppgaveType type, OppgaveStatus status, OppgaveYtelsetype ytelsetype) {
+        return entityManager.createQuery(
+                "SELECT COUNT(o) FROM BrukerdialogOppgave o " +
+                    "WHERE o.oppgaveType = :type AND o.status = :status AND o.ytelsetype = :ytelsetype",
+                Long.class)
+            .setParameter("type", type)
+            .setParameter("status", status)
+            .setParameter("ytelsetype", ytelsetype)
+            .getSingleResult();
+    }
+
     public List<BrukerdialogOppgaveEntitet> hentAlleOppgaverForAktør(AktørId aktørId) {
         return hentAlleOppgaverForAktør(aktørId, null);
     }
@@ -101,4 +112,3 @@ public class BrukerdialogOppgaveRepository {
         return merged;
     }
 }
-
