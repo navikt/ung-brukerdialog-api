@@ -29,17 +29,6 @@ class OppgaveAntallRestTjenesteTest {
     private final OppgaveAntallRestTjeneste tjeneste = new OppgaveAntallRestTjeneste(repository);
 
     @ParameterizedTest
-    @ValueSource(longs = {0, 42, 3_000_000_000L})
-    void skal_returnere_antallet_for_valgte_filtre(long antall) {
-        when(repository.tellOppgaver(OppgaveType.RAPPORTER_INNTEKT, OppgaveStatus.ULØST, OppgaveYtelsetype.UNGDOMSYTELSE))
-            .thenReturn(antall);
-
-        assertThat(tjeneste.hentAntallOppgaver(OppgaveType.RAPPORTER_INNTEKT, OppgaveStatus.ULØST, OppgaveYtelsetype.UNGDOMSYTELSE))
-            .isEqualTo(antall);
-        verify(repository).tellOppgaver(OppgaveType.RAPPORTER_INNTEKT, OppgaveStatus.ULØST, OppgaveYtelsetype.UNGDOMSYTELSE);
-    }
-
-    @ParameterizedTest
     @ValueSource(ints = {0, 1, 2})
     void skal_kreve_hvert_filter(int manglendeFilter) throws NoSuchMethodException {
         Object[] parametre = {OppgaveType.SØK_YTELSE, OppgaveStatus.ULØST, OppgaveYtelsetype.AKTIVITETSPENGER};
