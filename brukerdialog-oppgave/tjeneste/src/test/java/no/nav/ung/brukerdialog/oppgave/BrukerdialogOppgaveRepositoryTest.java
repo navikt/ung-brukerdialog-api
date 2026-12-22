@@ -16,6 +16,8 @@ import no.nav.ung.brukerdialog.typer.AktørId;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -117,6 +119,41 @@ class BrukerdialogOppgaveRepositoryTest {
         // Assert
         assertThat(uløstesøkYtelseOppgaver).hasSize(1);
         assertThat(uløstesøkYtelseOppgaver.get(0).getOppgavereferanse()).isEqualTo(oppgave1.getOppgavereferanse());
+    }
+
+    @ParameterizedTest
+    @EnumSource(OppgaveYtelsetype.class)
+    void skal_telle_oppgaver_for_type_status_og_ytelse_på_tvers_av_aktører(OppgaveYtelsetype ytelsetype) {
+        for (var ytelse : OppgaveYtelsetype.values()) {
+            for (var status : OppgaveStatus.values()) {
+                var oppgave = opprettOppgave(aktørId, OppgaveType.SØK_YTELSE, lagSøkYtelseOppgaveData(), ytelse);
+                oppgave.settStatusVedMigrering(status);
+                repository.oppdater(oppgave);
+            }
+            opprettOppgave(aktørId, OppgaveType.BEKREFT_AVVIK_REGISTERINNTEKT, lagKontrollerInntektOppgaveData(), ytelse);
+        }
+        opprettOppgave(new AktørId("9876543210987"), OppgaveType.SØK_YTELSE, lagSøkYtelseOppgaveData(), ytelsetype);
+        entityManager.flush();
+        entityManager.clear();
+
+        assertThat(repository.tellOppgaver(OppgaveType.SØK_YTELSE, OppgaveStatus.ULØST, ytelsetype)).isEqualTo(2);
+        for (var status : List.of(OppgaveStatus.LØST, OppgaveStatus.AVBRUTT, OppgaveStatus.UTLØPT)) {
+            assertThat(repository.tellOppgaver(OppgaveType.SØK_YTELSE, status, ytelsetype)).isEqualTo(1);
+        }
+        assertThat(repository.tellOppgaver(OppgaveType.BEKREFT_AVVIK_REGISTERINNTEKT, OppgaveStatus.ULØST, ytelsetype))
+            .isEqualTo(1);
+    }
+
+    @Test
+    void skal_returnere_null_oppgaver_når_ingen_matcher_filtrene() {
+        opprettOppgave(aktørId, OppgaveType.SØK_YTELSE, lagSøkYtelseOppgaveData());
+
+        assertThat(repository.tellOppgaver(OppgaveType.SØK_YTELSE, OppgaveStatus.ULØST, OppgaveYtelsetype.AKTIVITETSPENGER))
+            .isZero();
+        assertThat(repository.tellOppgaver(OppgaveType.SØK_YTELSE, OppgaveStatus.LØST, OppgaveYtelsetype.UNGDOMSYTELSE))
+            .isZero();
+        assertThat(repository.tellOppgaver(OppgaveType.BEKREFT_AVVIK_REGISTERINNTEKT, OppgaveStatus.ULØST, OppgaveYtelsetype.UNGDOMSYTELSE))
+            .isZero();
     }
 
     @Test

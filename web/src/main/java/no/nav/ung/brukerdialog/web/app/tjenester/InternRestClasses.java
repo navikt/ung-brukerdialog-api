@@ -3,6 +3,7 @@ package no.nav.ung.brukerdialog.web.app.tjenester;
 import no.nav.k9.prosesstask.rest.ProsessTaskRestTjeneste;
 import no.nav.ung.brukerdialog.web.app.tjenester.oppgavebehandling.DiagnostikkBrukerdialogOppgaverRestTjeneste;
 import no.nav.ung.brukerdialog.web.app.tjenester.oppgavebehandling.MigrerBrukerdialogOppgaverRestTjeneste;
+import no.nav.ung.brukerdialog.web.app.tjenester.oppgavebehandling.OppgaveAntallRestTjeneste;
 import no.nav.ung.brukerdialog.web.app.tjenester.oppgavebehandling.OppgavebehandlingRestTjeneste;
 import no.nav.ung.brukerdialog.web.app.tjenester.sak.DiagnostikkSakRestTjeneste;
 import no.nav.ung.brukerdialog.web.app.tjenester.sak.MikrofrontendForvaltningRestTjeneste;
@@ -19,6 +20,7 @@ public class InternRestClasses implements RestClasses {
         Set<Class<?>> classes = new HashSet<>(List.of(ProsessTaskRestTjeneste.class,
             MigrerBrukerdialogOppgaverRestTjeneste.class,
             DiagnostikkBrukerdialogOppgaverRestTjeneste.class,
+            OppgaveAntallRestTjeneste.class,
             OppgavebehandlingRestTjeneste.class,
             AktivitetspengerFagsakRestTjeneste.class,
             AktivitetspengerMikrofrontendRestTjeneste.class,
